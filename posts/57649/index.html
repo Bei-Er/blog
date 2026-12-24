@@ -2960,7 +2960,7 @@ article > p {
   <div class="new-meta-item wordcount">
     <a class='notlink'>
       <i class="fad fa-keyboard PETERRIVE fa-fw" aria-hidden="true"></i>
-      <p>字数：714 字</p>
+      <p>字数：794 字</p>
     </a>
   </div>
   <div class="new-meta-item readtime">
@@ -3004,18 +3004,40 @@ ports:
 <li>拉取部署配置：compose.yaml、Nginx 配置等（通过 Git 管理）。</li>
 <li>按配置启动：在部署目录执行 docker compose pull &amp;&amp; docker compose up -d。</li>
 </ul>
-<h2 id="命令记录"><a href="#命令记录" class="headerlink" title="命令记录"></a>命令记录</h2><pre><code class="bash"># 根据容器配置文件拉取镜像
+<h2 id="命令记录"><a href="#命令记录" class="headerlink" title="命令记录"></a>命令记录</h2><pre><code class="bash">
+# 登录镜像仓库
+docker login --username=用户名 镜像库地址
+
+# 打包（注意最后的 . 不能省略，代表是当前目录，作为构建上下文）
+docker build -t 镜像名 .
+
+# 推镜像
+docker push 镜像名
+
+# 拉镜像
+docker pull 镜像名
+
+# 查看当前目录启动的容器
+docker compose ps
+
+# 查看所有容器（显示所有，不限制目录）
+docker ps
+
+# 根据容器配置文件拉取镜像
 docker compose pull
 
 # 删了容器根据配置文件重建
 # 根据当前目录的 compose.yml，执行 docker compose
 docker compose up -d
 
-# 指定执行容器配置文件
-docker compose -f xxxx.yml up -d
+# 暂停当前目录下启动的容器
+docker compose stop
 
-# 指定执行多个容器配置文件，-f 可以写多次，后面的覆盖前面的
-docker compose -f compose.yaml -f compose.prod.yaml up -d
+# 删除当前目录下启动的容器
+docker compose down
+
+# 删除镜像
+docker rm 镜像ID
 </code></pre>
 
   
@@ -3056,10 +3078,10 @@ docker compose -f compose.yaml -f compose.prod.yaml up -d
         
       
         
-          <div class="new-meta-item date" itemprop="dateUpdated" datetime="2026-12-01T07:30:44+00:00">
+          <div class="new-meta-item date" itemprop="dateUpdated" datetime="2026-12-24T03:10:02+00:00">
   <a class='notlink'>
     <i class="fad fa-edit GREENSEA fa-fw" aria-hidden="true"></i>
-    <p>更新于：2026年12月1日</p>
+    <p>更新于：2026年12月24日</p>
   </a>
 </div>
 
